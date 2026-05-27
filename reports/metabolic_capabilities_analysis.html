@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bacterial Genome Size Across Environments</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.55; margin: 0; color: #1f2933; background: #f7f9fb; }
+    main { max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem; background: white; }
+    h1, h2 { color: #102a43; }
+    code, pre { background: #f0f4f8; border-radius: 4px; }
+    pre { padding: 1rem; overflow-x: auto; }
+    .notice { border-left: 4px solid #2f80ed; background: #eef6ff; padding: 1rem; margin: 1.5rem 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .card { border: 1px solid #d9e2ec; border-radius: 8px; padding: 1rem; background: #fbfdff; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Bacterial Genome Size Across Environments</h1>
+  <p><strong>Research question:</strong> What impacts metabolic capabilities in bacteria?</p>
+  <div class="notice">
+    This HTML report is a styled companion export for the notebook scaffold. The current cloud environment did not include
+    the JGI Lakehouse skill path, a Dremio personal access token, or pixi, so no live Lakehouse query was executed here.
+    Run <code>pixi run export-html</code> after executing the notebook in the intended JGI environment to regenerate this
+    report with tables, figures, and statistical outputs.
+  </div>
+  <h2>Analysis implemented</h2>
+  <div class="grid">
+    <div class="card"><strong>Data access</strong><br>Metadata-only Dremio SQL helper with schema discovery and CSV override.</div>
+    <div class="card"><strong>Cleaning</strong><br>Public bacterial genomes, quality filters when available, deduplication, and environment group-size filter.</div>
+    <div class="card"><strong>Statistics</strong><br>Kruskal-Wallis primary test, ANOVA sensitivity check, Holm-adjusted pairwise Mann-Whitney tests.</div>
+    <div class="card"><strong>Figures</strong><br>Violin/box plot and environment-level median/IQR summary plot.</div>
+  </div>
+  <h2>How to run</h2>
+  <pre><code>export DREMIO_PAT=$(cat ~/.secrets/dremio_pat)
+export DREMIO_HOST="https://&lt;dremio-host&gt;"
+# Optional if automatic discovery needs help:
+export JGI_GENOME_METADATA_TABLE='"catalog"."schema"."table"'
+pixi run notebook
+pixi run export-html</code></pre>
+  <h2>Deliverables</h2>
+  <ul>
+    <li><code>notebooks/metabolic_capabilities_analysis.ipynb</code></li>
+    <li><code>reports/metabolic_capabilities_analysis.html</code></li>
+    <li><code>METHODS.md</code></li>
+    <li><code>pixi.toml</code></li>
+  </ul>
+</main>
+</body>
+</html>
